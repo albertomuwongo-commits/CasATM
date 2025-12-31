@@ -1,0 +1,7 @@
+{
+  "name": "CasATM - Do Campo à Mesa",
+  "description": "Uma plataforma moderna para venda de produtos agrícolas diretamente de produtores locais, incluindo rastreamento de fazendas, carrinho de compras inteligente e painel administrativo.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
