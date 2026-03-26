@@ -17,7 +17,8 @@ import {
   Package,
   LocateFixed,
   Search as SearchIcon,
-  Navigation
+  Navigation,
+  Tractor
 } from 'lucide-react';
 
 interface LayoutProps {
@@ -103,7 +104,7 @@ const Layout: React.FC<LayoutProps> = ({
   return (
     <div className="min-h-screen flex flex-col bg-slate-50">
       {/* Location Bar */}
-      <div className="bg-emerald-950 text-white px-4 md:px-8 py-2 flex items-center justify-center gap-4 text-xs font-medium">
+      <div className="bg-emerald-950 text-white px-4 md:px-8 py-2 flex items-center justify-center gap-4 text-[10px] md:text-xs font-medium">
         <div className="flex items-center gap-2">
           <Navigation size={12} className="text-emerald-400" />
           <span>{userLocation ? `Entregando em: ${userLocation.address}` : 'Defina sua localização para ver fazendas próximas'}</span>
@@ -113,6 +114,11 @@ const Layout: React.FC<LayoutProps> = ({
           className="text-emerald-400 hover:text-white underline transition-colors"
         >
           {userLocation ? 'Mudar' : 'Definir Agora'}
+        </button>
+        <span className="hidden md:inline text-emerald-800">|</span>
+        <button onClick={() => onOpenLogin()} className="hidden md:flex items-center gap-1.5 text-emerald-400 hover:text-white transition-colors">
+          <Tractor size={12} />
+          Seja um Produtor Parceiro
         </button>
       </div>
 
@@ -269,35 +275,51 @@ const Layout: React.FC<LayoutProps> = ({
       </main>
 
       {/* Footer */}
-      <footer className="bg-emerald-900 text-emerald-50 py-12 px-8">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div>
-            <div className="flex items-center gap-2 mb-4">
-              <Sprout className="text-emerald-400" />
-              <span className="text-xl font-bold font-display">CasATM</span>
+      <footer className="bg-emerald-900 text-emerald-50 py-16 px-8 rounded-t-[48px] mt-20">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+          <div className="md:col-span-1">
+            <div className="flex items-center gap-2 mb-6">
+              <Sprout className="text-emerald-400" size={32} />
+              <span className="text-2xl font-bold font-display">CasATM</span>
             </div>
-            <p className="text-emerald-200 text-sm leading-relaxed">
-              Conectando o campo diretamente à sua mesa em toda Angola.
+            <p className="text-emerald-200/60 text-sm leading-relaxed mb-6">
+              Revolucionando o comércio agrícola nacional, conectando o campo diretamente à sua mesa em toda Angola.
             </p>
+            <div className="flex gap-4">
+               {/* Social Icons would go here */}
+            </div>
           </div>
           <div>
-            <h4 className="font-bold mb-4">Links Rápidos</h4>
-            <ul className="space-y-2 text-sm text-emerald-200">
-              <li>Como funciona</li>
-              <li>Entrega & Frete</li>
-              <li>Seja um Produtor</li>
+            <h4 className="font-bold mb-6 text-white">Negócios</h4>
+            <ul className="space-y-4 text-sm text-emerald-200/70">
+              <li><button onClick={onOpenLogin} className="hover:text-emerald-400 transition-colors">Seja um Produtor</button></li>
+              <li><button onClick={onOpenLogin} className="hover:text-emerald-400 transition-colors">Venda em Atacado</button></li>
+              <li><button onClick={() => navigate('/farms')} className="hover:text-emerald-400 transition-colors">Mapa de Produção</button></li>
             </ul>
           </div>
           <div>
-            <h4 className="font-bold mb-4">Contato</h4>
-            <ul className="space-y-2 text-sm text-emerald-200">
-              <li>contato@casatm.com.ao</li>
-              <li>Luena, Angola</li>
+            <h4 className="font-bold mb-6 text-white">Ajuda</h4>
+            <ul className="space-y-4 text-sm text-emerald-200/70">
+              <li className="hover:text-emerald-400 cursor-pointer transition-colors">Prazos de Entrega</li>
+              <li className="hover:text-emerald-400 cursor-pointer transition-colors">Política de Qualidade</li>
+              <li className="hover:text-emerald-400 cursor-pointer transition-colors">Suporte ao Cliente</li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-bold mb-6 text-white">Escritório</h4>
+            <ul className="space-y-4 text-sm text-emerald-200/70">
+              <li className="flex items-center gap-2"><MapPin size={16} /> Luena, Angola</li>
+              <li className="flex items-center gap-2"><Store size={16} /> Benguela Hub</li>
+              <li className="text-emerald-400 font-bold">contato@casatm.com.ao</li>
             </ul>
           </div>
         </div>
-        <div className="max-w-7xl mx-auto mt-12 pt-8 border-t border-emerald-800 text-center text-xs text-emerald-400">
-          © 2024 CasATM. Todos os direitos reservados.
+        <div className="max-w-7xl mx-auto mt-16 pt-8 border-t border-emerald-800 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-emerald-400">
+          <p>© 2024 CasATM Angola. Alimentando o futuro.</p>
+          <div className="flex gap-6 opacity-60">
+            <span>Privacidade</span>
+            <span>Termos</span>
+          </div>
         </div>
       </footer>
     </div>

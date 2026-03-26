@@ -32,12 +32,19 @@ const FarmMap: React.FC<FarmMapProps> = ({ farms, selectedFarmId, onSelectFarm, 
 
       // Farm Markers
       farms.forEach((farm) => {
+        const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${farm.location.lat},${farm.location.lng}`;
+        
         const marker = L.marker([farm.location.lat, farm.location.lng])
           .addTo(map)
           .bindPopup(`
-            <div style="font-family: 'Inter', sans-serif; padding: 4px;">
-              <b style="color: #059669; font-size: 14px;">${farm.name}</b><br/>
-              <span style="font-size: 12px; color: #64748b;">${farm.location.address}</span>
+            <div style="font-family: 'Inter', sans-serif; padding: 4px; min-width: 160px;">
+              <b style="color: #064e3b; font-size: 14px; display: block; margin-bottom: 2px;">${farm.name}</b>
+              <span style="font-size: 11px; color: #64748b; display: block; margin-bottom: 10px;">${farm.location.address}</span>
+              <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" 
+                 style="display: flex; align-items: center; justify-content: center; gap: 6px; background-color: #10b981; color: white; text-decoration: none; padding: 8px 12px; border-radius: 8px; font-size: 11px; font-weight: bold; transition: background-color 0.2s;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
+                COMO CHEGAR
+              </a>
             </div>
           `);
 
